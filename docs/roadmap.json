@@ -1,0 +1,140 @@
+{
+  "titulo": "Roadmap da plataforma LC Office",
+  "nome": "LC Office",
+  "subtitulo": "Dez módulos no ar entre maio e novembro; o contrato fechou a 14/11. Agora a plataforma está em uso, em pausa de desenvolvimento, e o próximo ciclo começa pela conciliação bancária.",
+  "subtitulo_modulos": "Cada módulo na ordem do que falta fazer, com o motivo da posição, o próximo passo e do que depende.",
+  "rodape": "Planejamento do Sistema v1.0",
+  "aviso": "Depois de 25/11 não há ciclo combinado: as datas de 2027 são indicativas",
+  "atualizado": "2026-12-14",
+  "inicio": "2026-05",
+  "fim": "2027-06",
+  "grupos": [
+    { "id": "op", "nome": "Operacional" },
+    { "id": "com", "nome": "Comercial" },
+    { "id": "adm", "nome": "Administrativo" }
+  ],
+  "linhas": [
+    { "p": "✓", "ref": "M1", "nome": "Contabilidade do cliente", "g": "op", "estado": "feito", "ini": "2026-05-13", "fim": "2026-08-21", "e": "E1" },
+    { "p": "✓", "ref": "M3", "nome": "Obrigações fiscais e calendário", "g": "op", "estado": "feito", "ini": "2026-07-15", "fim": "2026-10-19" },
+    { "p": "✓", "ref": "M5", "nome": "Consultoria ESG", "g": "op", "estado": "feito", "ini": "2026-07-08", "fim": "2026-10-20" },
+    { "p": "✓", "ref": "M4", "nome": "Consultoria de negócio", "g": "op", "estado": "feito", "ini": "2026-08-13", "fim": "2026-11-05" },
+    { "p": "✓", "ref": "M8", "nome": "Comercial e marketing", "g": "com", "estado": "feito", "ini": "2026-07-17", "fim": "2026-11-10" },
+    { "p": "✓", "ref": "M6", "nome": "Gestão do escritório", "g": "adm", "estado": "feito", "ini": "2026-07-16", "fim": "2026-11-20", "e": "E2" },
+    { "p": "✓", "ref": "M10", "nome": "Segurança e RGPD", "g": "adm", "estado": "feito", "ini": "2026-08-21", "fim": "2026-11-20" },
+    { "p": "✓", "ref": "M7", "nome": "Portal do cliente", "g": "op", "estado": "feito", "ini": "2026-09-14", "fim": "2026-11-20" },
+    { "p": "✓", "ref": "M9", "nome": "Eventos e presença online", "g": "com", "estado": "feito", "ini": "2026-10-18", "fim": "2026-11-25" },
+    { "p": "✓", "ref": "M2", "nome": "Conciliação bancária", "g": "op", "estado": "feito", "ini": "2026-08-13", "fim": "2026-11-25", "e": "E3" },
+    { "p": "agora", "nome": "Pausa: uso real e só correções", "sub": "retoma em 2027", "g": "op", "estado": "agora", "ini": "2026-11-26", "fim": "2027-02-28" },
+    { "p": 1, "ref": "M2", "nome": "Conciliação com clientes reais", "g": "op", "estado": "planejado", "ini": "2027-03-01", "prep": "2027-03-15", "fim": "2027-04-15" },
+    { "p": 2, "ref": "M7", "nome": "Primeiro acesso só de consulta", "g": "op", "estado": "planejado", "ini": "2027-01-11", "fim": "2027-02-12" },
+    { "p": 3, "ref": "M9", "nome": "Eventos antes da próxima edição", "g": "com", "estado": "planejado", "ini": "2027-02-15", "prep": "2027-02-22", "fim": "2027-03-15" },
+    { "p": 4, "ref": "M6", "nome": "Uma ficha por cliente, guia e vídeos", "g": "adm", "estado": "planejado", "ini": "2027-03-15", "prep": "2027-03-31", "fim": "2027-04-30" },
+    { "p": 5, "ref": "M8", "nome": "Modo comercial", "g": "com", "estado": "planejado", "ini": "2027-04-01", "prep": "2027-04-20", "fim": "2027-05-31", "e": "E4" },
+    { "p": 6, "ref": "M1", "nome": "Calculadora e relatório fiscal PT", "g": "op", "estado": "planejado", "ini": "2027-04-15", "prep": "2027-04-30", "fim": "2027-05-31" },
+    { "p": 7, "ref": "M4", "nome": "Consultorias: perguntas e marketing", "g": "op", "estado": "planejado", "ini": "2027-05-01", "prep": "2027-05-10", "fim": "2027-06-15" },
+    { "p": 8, "ref": "M10", "nome": "Pacote RGPD com a advogada", "g": "adm", "estado": "planejado", "ini": "2027-01-11", "fim": "2027-03-31" },
+    { "p": 9, "ref": "M5", "nome": "Pontos de método da ESG", "g": "op", "estado": "planejado", "ini": "2027-05-15", "prep": "2027-05-25", "fim": "2027-06-25" }
+  ],
+  "entregas": [
+    { "e": "E1", "nome": "Primeira versão: contabilidade, ESG, gestão, CRM, consultoria e conciliação", "quando": "até 21/08", "estado": "feita" },
+    { "e": "E2", "nome": "Versão final do contrato: portal, simplificação, identidade, domínio e eventos", "quando": "14/11", "estado": "feita" },
+    { "e": "E3", "nome": "Acertos de fecho: só consulta, notas internas, conciliação ligada ao caixa", "quando": "25/11", "estado": "feita" },
+    { "e": "E4", "nome": "Próximo ciclo, a combinar: conciliação, ficha única, modo comercial", "quando": "março a maio de 2027, indicativo" }
+  ],
+  "modulos": [
+    { "p": 1, "ref": "M2", "nome": "Conciliação bancária", "g": "op", "e": "E1 · E3 · E4", "estado": "pausado", "por": "É o pedido mais forte da Lúcia para 2027 e o módulo que ela quer levar a microempresas: \"o banco no final tem que dar certo na contabilidade\".", "passo": "Testar com clientes reais e extratos de outros bancos; fechar os acabamentos no celular e nos estados de carga.", "dep": "Categorias da consultora fiscal; extratos reais; próximo ciclo combinado.", "f": 11, "fNoAr": 8, "q": 3 },
+    { "p": 2, "ref": "M7", "nome": "Portal do cliente", "g": "op", "e": "E2 · E3 · E4", "estado": "pausado", "por": "Todo cliente deve ter acesso básico (29/10); o acesso só de consulta está no ar e ainda ninguém o usa.", "passo": "Abrir o primeiro acesso só de consulta e acompanhar a primeira semana.", "dep": "Ficha do cliente conferida; decisão sobre os relatórios trimestrais.", "f": 10, "fNoAr": 8, "q": 3 },
+    { "p": 3, "ref": "M9", "nome": "Eventos e presença online", "g": "com", "e": "E2 · E3", "estado": "pausado", "por": "A próxima edição do Momentos é no fim de março ou em abril, e há uma promessa de privacidade por cumprir antes dela.", "passo": "Decidir o prazo de conservação de perfis e fotos e deixar privadas as edições por publicar.", "dep": "Prazo de conservação decidido pela Lúcia; conta de e-mail do domínio.", "f": 9, "fNoAr": 6, "q": 3 },
+    { "p": 4, "ref": "M6", "nome": "Gestão do escritório", "g": "adm", "e": "E1 · E2 · E3 · E4", "estado": "pausado", "por": "O cliente ainda existe em mais de um lugar; o guia e os vídeos dão autonomia à Lúcia e à Letícia.", "passo": "Juntar as fichas repetidas e ligar consultorias, casos ESG e leads à ficha; gravar os vídeos.", "dep": "Lúcia decidir os pares de fichas repetidas.", "f": 11, "fNoAr": 8, "q": 4 },
+    { "p": 5, "ref": "M8", "nome": "Comercial e marketing", "g": "com", "e": "E1 · E2 · E4", "estado": "pausado", "por": "\"A minha urgência era mais essa, do CRM\" (27/08); o modo comercial voltou à mesa a 03/12.", "passo": "Desenhar com a Lúcia o modo comercial e decidir se a conversa de WhatsApp e Instagram entra.", "dep": "Acesso às contas da Meta; decisão sobre a integração.", "f": 11, "fNoAr": 5, "q": 3 },
+    { "p": 6, "ref": "M1", "nome": "Contabilidade do cliente", "g": "op", "e": "E1", "estado": "feito", "por": "Em uso desde julho; o que falta são decisões da Lúcia e o relatório português.", "passo": "Fechar as quatro regras da Calculadora de Preços e receber o modelo do relatório fiscal PT.", "dep": "Decisões e modelos da Lúcia; validação das regras por especialista.", "f": 17, "fNoAr": 11, "q": 6 },
+    { "p": 7, "ref": "M4", "nome": "Consultoria de negócio", "g": "op", "e": "E1 · E2", "estado": "feito", "por": "Usada com clientes desde setembro; os ajustes pedidos são de conteúdo.", "passo": "Tirar as perguntas que a Lúcia indicar e criar a consultoria de Marketing.", "dep": "Lista de perguntas da Lúcia; decisão sobre o relatório de marketing.", "f": 9, "fNoAr": 4, "q": 3 },
+    { "p": 8, "ref": "M10", "nome": "Segurança e RGPD", "g": "adm", "e": "E1 · E2 · E3", "estado": "feito", "por": "Dados na UE e papéis protegidos no banco; falta a parte documental, que é com a advogada.", "passo": "Pacote RGPD: política de privacidade, registo de tratamento, retenção e contratos de tratamento.", "dep": "Advogada da Lúcia.", "f": 9, "fNoAr": 6, "q": 3 },
+    { "p": 9, "ref": "M5", "nome": "Consultoria ESG", "g": "op", "e": "E1 · E2", "estado": "feito", "por": "Segue o método da Lúcia desde 20/10 e ela usa-a muito; faltam pontos de método.", "passo": "Decidir os pontos de método e o que ela quer ajustar sozinha.", "dep": "Validação das perguntas pelo mentor.", "f": 9, "fNoAr": 6, "q": 3 },
+    { "p": 10, "ref": "M3", "nome": "Obrigações fiscais e calendário", "g": "op", "e": "E1 · E2", "estado": "feito", "por": "Calendário por país e regime, conferido com os quadros da AT.", "passo": "Dia de pagamento de cada imposto nas mensagens ao cliente.", "dep": "Lúcia indicar os dias.", "f": 6, "fNoAr": 4, "q": 1 }
+  ],
+  "analise": {
+    "conclusao": "A plataforma está no ar e em uso: o que o contrato previa foi entregue até 14/11, com acertos até 25/11, e desde então o desenvolvimento está em pausa, só com correções. A Lúcia já disse o que quer a seguir: a conciliação bancária, testada com clientes reais. O que trava não é código: são decisões e insumos do lado dela (categorias, extratos, regras da calculadora, pacote RGPD) e o próximo ciclo, que ainda não está combinado.",
+    "numeros": [
+      { "v": "17", "l": "reuniões de 16/07 a 03/12" },
+      { "v": "340", "l": "commits em produção" },
+      { "v": "66", "l": "migrações do banco" },
+      { "v": "43", "l": "itens abertos no backlog" }
+    ],
+    "colunas": {
+      "discutido": { "itens": [
+        { "t": "A conciliação é a prioridade de 2027", "d": "03/12" },
+        { "t": "Retomar o desenvolvimento em março ou abril", "d": "29/10 e 03/12" },
+        { "t": "Clientes independentes com acesso básico", "d": "29/10" },
+        { "t": "Modo comercial no CRM", "d": "03/12" },
+        { "t": "A conciliação como produto para microempresas", "d": "29/10" },
+        { "t": "A Lúcia ajustar a ESG sozinha", "d": "29/10" },
+        { "t": "Fotos do evento na página, só para quem esteve", "d": "29/10" },
+        { "t": "Fim das reuniões semanais; pedidos por mensagem", "d": "29/10" }
+      ] },
+      "desenhado": { "itens": [
+        { "t": "Planos da Contabilidade, da consultoria e da ESG", "d": "pasta docs" },
+        { "t": "Auditorias de interface, segurança e RGPD, jornada, permissões e simplificação", "d": "13/08 a 12/10" },
+        { "t": "Guia da plataforma v1.3", "d": "de onde vem cada número, 08/11" },
+        { "t": "Pauta de 31 decisões para a Lúcia", "d": "15/10" },
+        { "t": "Folha de decisão da Calculadora de Preços", "d": "03/11" },
+        { "t": "Este planejamento e o roadmap", "d": "14/12" }
+      ] },
+      "executado": { "total": 79, "itens": [
+        { "t": "Contabilidade, EÜR e calendário fiscal", "d": "maio a outubro" },
+        { "t": "Consultoria IHK e ESG pelo método da Lúcia", "d": "13/08 a 05/11" },
+        { "t": "Gestão do escritório e portal do cliente sem valores", "d": "29/09 a 20/11" },
+        { "t": "Conciliação com categorias, comprovativos e ligação ao caixa", "d": "13/08 a 25/11" },
+        { "t": "Dados em Frankfurt e papéis protegidos no banco", "d": "24/08 a 20/11" },
+        { "t": "lcoffice.pt e o Momentos com área de participantes", "d": "20/10 a 25/11" },
+        { "t": "Identidade visual da LC Office", "d": "19/10" }
+      ] },
+      "backlog": { "total": 43, "itens": [
+        { "t": "Acabamentos da conciliação no celular e na carga" },
+        { "t": "Edição do Momentos por publicar fica privada" },
+        { "t": "Consultoria de Marketing" },
+        { "t": "Uma ficha por cliente, fase 2" },
+        { "t": "Guia completo e vídeos" },
+        { "t": "Relatório fiscal PT, limite PT e exportação em Excel", "d": "depois da entrega" },
+        { "t": "App nativa, WhatsApp e Instagram", "d": "depois da entrega" },
+        { "t": "Registo de auditoria e aceite dos termos", "d": "quando for vendida" }
+      ] },
+      "pendente": { "total": 32, "itens": [
+        { "t": "Quatro regras da Calculadora de Preços", "quem": "Lúcia" },
+        { "t": "Categorias da consultora fiscal e extratos de outros bancos", "quem": "Lúcia" },
+        { "t": "Pacote RGPD", "quem": "Lúcia", "d": "com a advogada" },
+        { "t": "Prazo para apagar perfis e fotos dos eventos", "quem": "Lúcia" },
+        { "t": "Perguntas a retirar da consultoria", "quem": "Lúcia" },
+        { "t": "Primeiro acesso só de consulta", "quem": "Juntos" },
+        { "t": "Proposta do próximo ciclo", "quem": "Scalasys" },
+        { "t": "Fechar no backlog os itens que já estão no ar", "quem": "Scalasys" }
+      ] }
+    },
+    "proximos": [
+      { "t": "Enviar a proposta do próximo ciclo, com a conciliação à frente", "quem": "Scalasys" },
+      { "t": "Conferir e fechar no backlog os itens que já estão no ar", "quem": "Scalasys" },
+      { "t": "Abrir o primeiro acesso só de consulta e acompanhar a primeira semana", "quem": "Juntos", "quando": "janeiro" },
+      { "t": "Enviar as categorias da consultora fiscal e extratos de outros bancos", "quem": "Lúcia", "quando": "antes de março" },
+      { "t": "Decidir o prazo de conservação dos eventos", "quem": "Lúcia", "quando": "fevereiro" },
+      { "t": "Reativar ou recriar o ambiente de testes", "quem": "Scalasys", "quando": "antes de fevereiro" }
+    ],
+    "decisoes": [
+      { "t": "Próximo ciclo em março ou abril, com a conciliação à frente", "quando": "03/12" },
+      { "t": "Independentes com acesso só de consulta", "quando": "29/10" },
+      { "t": "Conciliação com categorias, comprovativos e ligação ao caixa", "quando": "29/10" },
+      { "t": "Fim das reuniões semanais", "quando": "29/10" },
+      { "t": "A Contabilidade Lite mantém-se", "quando": "28/10" },
+      { "t": "lcoffice.pt para a plataforma e o evento", "quando": "20/10" },
+      { "t": "Identidade da LC Office aprovada", "quando": "15/10" },
+      { "t": "Portal do cliente sem valores", "quando": "25/09" }
+    ],
+    "riscos": [
+      { "t": "Conciliação e acesso só de consulta sem uso real", "nivel": "alto", "d": "os problemas só aparecem na retomada, já com clientes" },
+      { "t": "Regras fiscais sem validação de especialista", "nivel": "alto", "d": "o aviso de estimativa reduz, não resolve" },
+      { "t": "Pacote RGPD por fazer", "d": "dados de clientes e de participantes de eventos" },
+      { "t": "Promessa de apagar perfis dos eventos sem data definida" },
+      { "t": "Ambiente de testes em pausa pode expirar" },
+      { "t": "Pedidos novos sem ciclo combinado" }
+    ]
+  }
+}
