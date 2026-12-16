@@ -4,6 +4,17 @@ Contexto deste projeto para quem trabalha nele (e para o Claude Code de cada pes
 
 Sistema interno: cliente `52b83a81-a61f-4a4c-98a5-b8b1b43c9ee5` (Lúcia Cílio). O backlog fica em Clientes Ativos → Lúcia Cílio → Backlog; no Claude Code, `/backlog`.
 
+## Planejamento do sistema: o que limita o escopo
+
+`docs/PLANEJAMENTO.md` diz o que este sistema é, módulo por módulo: funcionalidades com "pronto quando", premissas com status e perguntas abertas. Vale para qualquer pessoa ou agente:
+
+- **Toda tarefa e todo commit citam a funcionalidade** (`M2.F3`) ou `base` (trabalho técnico sem funcionalidade nova: segurança, build, dependências, dados de teste). No backlog: `/backlog criar --ref M2.F3`.
+- **Só se constrói funcionalidade `pronta`** (ou que já está em construção, validação ou produção). Antes, `node .claude/skills/backlog/scripts/plano.mjs ref M2.F3` diz se pode e o que trava; `plano.mjs modulo M2` mostra só o módulo.
+- **Pedido que não está no plano não vira código:** `/backlog criar --fora-do-plano` e espera a decisão do Vinícius.
+- **O agente leva a funcionalidade de `pronta` até `em validação`**, no mesmo commit do código, com o Avanço (seção 4) e o Histórico. Marcar `pronta`, `em produção` e `aceita` é de pessoas.
+- **Premissa 🟡 hipótese não sustenta construção; 🟡 assumida sim**, de um jeito fácil de mudar.
+- O resumo do plano (e o que está desatualizado nele) aparece no começo de cada conversa. Regras completas na seção 12.
+
 ## O cliente e o produto
 
 - **Cliente:** Lúcia Cílio · Office Consulting — contabilista (TOC) e consultora ESG, com clientes em Portugal e na Alemanha. A Letícia é da equipa dela (administradora desde 08/10/2026).

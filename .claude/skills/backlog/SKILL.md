@@ -26,14 +26,15 @@ node .claude/skills/backlog/scripts/backlog.mjs <ação> [args]
 | Ação | Uso |
 |---|---|
 | `listar` | Abertos, diretrizes e o resto, na ordem do painel (o primeiro de cada grupo é o mais prioritário). `--estado aberto` para só os abertos. |
-| `criar --titulo "…" [--detalhe "…"] [--grupo "…"] [--tipo dev\|validacao\|diretriz] [--responsavel "…"]` | Algo que surgiu no desenvolvimento. |
+| `criar --titulo "…" --frente dev\|outros --ref M2.F3\|base [--detalhe "…"] [--grupo "…"] [--tipo dev\|validacao\|diretriz] [--responsavel "…"]` | Algo que surgiu no desenvolvimento. Todo item novo leva a frente e, no projeto com planejamento, a referência. |
+| `criar --titulo "…" --fora-do-plano` | Pedido que não está no plano: vira validação "Fora do plano" para o responsável Scalasys decidir o escopo. |
 | `concluir <id> --entrega "…"` | Item terminado, com uma frase do que foi entregue (commit, tela, migração). |
 | `atualizar <id> --campo valor` | Corrigir título ou detalhe, mudar o grupo ou o responsável, descartar (`--estado descartado`). |
 | `resumo` | Próximos itens, novidades e concluídos dos últimos 7 dias e ações de reunião por decidir. Roda sozinho no começo de cada conversa (hook `SessionStart` em `.claude/settings.json`): é o backlog ao vivo do projeto. |
 | `pendentes` | Ações das reuniões dos últimos 60 dias que ninguém decidiu ainda. |
-| `decidir <meeting_id> <item> <dev\|validacao\|comercial\|tratada> [--titulo "…"]` | Dar destino a uma ação de reunião. |
+| `decidir <meeting_id> <item> <dev\|validacao\|comercial\|tratada> [--titulo "…"] [--ref M2.F3\|base \| --fora-do-plano]` | Dar destino a uma ação de reunião. `dev` exige a referência. |
 
-Acrescente `--json` para receber os dados crus.
+Acrescente `--json` para receber os dados crus e `--simular` para ver o que seria gravado sem gravar.
 
 ## Como trabalhar
 
@@ -55,12 +56,44 @@ Acrescente `--json` para receber os dados crus.
    - `comercial`: enviar, cobrar, marcar, negociar. Não é desenvolvimento.
    - `tratada`: já está no backlog com outras palavras, ou já foi feita.
 
+   Desde 26/10/2026 a extração só sugere ações da Scalasys, com "pronto quando" (definition
+   of done); as marcadas "[dúvida se é nossa]" pedem atenção: se for do cliente, é `comercial`.
+
    **Mostre a proposta e espere a confirmação da pessoa antes de rodar os `decidir`.**
    Ajuste o título quando a ação vier vaga.
 5. **Descartar ou excluir é decisão humana:** pergunte antes. Descartar
    (`--estado descartado`) mantém o registro. Excluir de vez só pelo painel.
 
+## Plano do sistema (projetos com `docs/PLANEJAMENTO.md`)
+
+O planejamento é o que limita o escopo; o backlog é a fila. Os dois se ligam pela referência.
+
+- **Item de desenvolvimento cita a funcionalidade:** `--ref M2.F3` (ou `--ref base` para trabalho
+  técnico que não acrescenta funcionalidade: segurança, build, dependências, dados de teste). O
+  título ganha a referência na frente (`M2.F3 · …`). Sem referência, o `criar` recusa.
+- **Funcionalidade que ainda não está `pronta`** (`ideia`, `a detalhar`): o item fica na frente
+  OUTROS, e os gerentes do escritório de agentes não o pegam. Quem marca `pronta` é o responsável Scalasys.
+- **Pedido que não está no plano:** `--fora-do-plano`. Vira validação no grupo "Fora do plano" e
+  espera a decisão de escopo. Não construa.
+- **Item antigo sem referência:** antes de começar, `atualizar <id> --ref M2.F3`.
+- **Antes de construir:** `node .claude/skills/backlog/scripts/plano.mjs ref M2.F3` diz se pode
+  (estado, premissas, perguntas que travam). `plano.mjs modulo M2` mostra só o módulo.
+- **Ao concluir:** o script lembra o estado da funcionalidade no plano. O agente leva de `pronta`
+  até `em validação`, no mesmo commit do código, com o Avanço da seção 4 e o Histórico. `em
+  produção` e `aceita` são de pessoas.
+- **No começo de cada conversa** o hook roda também `plano.mjs --hook`: commits que entraram sem
+  atualizar o plano, funcionalidades em obra apoiadas em hipótese e números divergentes.
+
 ## Notas
+
+- **Frente DEV ou OUTROS (desde 08/11/2026).** Todo item aberto diz quem consegue fazer:
+  - `dev`: o grosso é código, banco (migração, RLS, função), testes ou deploy de staging; um
+    desenvolvedor faz sozinho, mesmo que no fim precise de autorização para produção.
+  - `outros`: depende de uma pessoa antes de qualquer código útil: falar com o cliente,
+    reunião, dados ou conteúdo, decisão de negócio, conta, pagamento, credencial.
+  - Os gerentes do escritório de agentes só puxam `dev`. Ao criar, sempre passe `--frente`;
+    item mal classificado se corrige com `atualizar <id> --frente …`. `listar --frente sem`
+    mostra os que faltam classificar.
 
 - Diretrizes (`tipo diretriz`) são regras de produto que guiam a priorização. Leia antes de
   propor uma solução; não são tarefas para concluir.

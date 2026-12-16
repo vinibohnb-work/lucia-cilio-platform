@@ -7,6 +7,11 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/backlog/scripts/backlog.mjs\" resumo --hook",
             "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/backlog/scripts/plano.mjs\" --hook",
+            "timeout": 15
           }
         ]
       }

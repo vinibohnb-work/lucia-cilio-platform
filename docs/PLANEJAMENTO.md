@@ -7,7 +7,7 @@ projeto_id: "[a preencher]"
 sistema: "Plataforma LC Office"
 produto: "ScalaSys (sob medida)"
 versao: "1.0"
-atualizado_em: "2026-12-14"
+atualizado_em: "2026-12-16"
 anexo_i: "[sem Anexo I; contrato de 14/05/2026, com desenvolvimento até 14/11/2026]"
 ---
 
@@ -21,7 +21,7 @@ anexo_i: "[sem Anexo I; contrato de 14/05/2026, com desenvolvimento até 14/11/2
 **Marcadores**
 
 - `[colchetes]`: falta preencher ou validar.
-- Premissa: 🟡 hipótese · 🟢 confirmada · 🔴 derrubada · ⚪ substituída
+- Premissa: 🟡 hipótese · 🟡 assumida (hipótese que aceitamos construir em cima, com a decisão: `🟡 assumida D.006`) · 🟢 confirmada · 🔴 derrubada · ⚪ substituída
 - Funcionalidade: `ideia` · `a detalhar` · `pronta` · `em construção` · `em validação` · `em produção` · `aceita`
 - IDs nunca se reaproveitam. O que muda ganha um ID novo e o antigo aponta para ele.
 
@@ -783,16 +783,28 @@ próximo ciclo.
 
 ## 12. Como os agentes trabalham neste projeto
 
+**Antes de começar**
+
+- Todo trabalho tem referência: a funcionalidade (`M2.F3`) ou `base` (trabalho técnico sem
+  funcionalidade nova: segurança, build, dependências, dados de teste). O item do backlog e a
+  mensagem do commit citam a referência.
+- `node .claude/skills/backlog/scripts/plano.mjs ref M2.F3` diz se pode construir: estado,
+  premissas e perguntas que travam. `plano.mjs modulo M2` mostra só o módulo.
+- Pedido que não está na lista do módulo não vira tarefa: `/backlog criar --fora-do-plano` e espera
+  a decisão de escopo.
+
 **Podem fazer sem perguntar**
 
-- Construir funcionalidade em `pronta` cujas premissas estão 🟢 (hoje: M2.F9, M4.F7, M9.F5).
+- Construir funcionalidade `pronta` (hoje: M2.F9, M4.F7, M9.F5) (ou continuar uma `em construção`,
+  `em validação` ou `em produção`).
 - Corrigir erros (PG.13), dentro das regras do `CLAUDE.md`.
-- Quando a premissa é 🟡: construir de um jeito fácil de mudar (regra num só lugar, em `src/lib` ou
+- Premissa 🟡 assumida: construir de um jeito fácil de mudar (regra num só lugar, em `src/lib` ou
   `src/portal/regras.js`) e anotar no histórico.
 - Criar migração nova (`supabase/migration_068.sql` em diante), idempotente, e testar no DEV.
 
-**Param e perguntam** (registam em Perguntas abertas do módulo e avisam o Vinícius)
+**Param e perguntam** (registam a dúvida no backlog como validação, com a referência, e em Perguntas abertas do módulo)
 
+- Funcionalidade em `ideia` ou `a detalhar`, ou apoiada em 🟡 hipótese que ninguém assumiu.
 - Contrariar premissa 🟢 ou usar uma 🔴 ou ⚪. Exemplos: mostrar valores no portal (P7.02), integrar
   o WhatsApp sem decisão (PG.11, P8.05), regra fiscal pela língua (PG.05).
 - Regra fiscal nova ou alterada: perguntar, nunca inventar.
@@ -800,15 +812,28 @@ próximo ciclo.
 - Dado real, produção, custo novo, integração nova, segredo.
 - Correr SQL na produção: só o Vinícius.
 
+**Quem muda o quê**
+
+| Mudança | Quem |
+|---|---|
+| Funcionalidade nova; `ideia` → `a detalhar` → `pronta` | Vinícius (é abrir escopo) |
+| `pronta` → `em construção` → `em validação` | quem constrói, agente inclusive, no mesmo commit do código |
+| `em validação` → `em produção` | Vinícius, depois de testar e publicar |
+| `em produção` → `aceita` | o cliente; quem registra é o Vinícius |
+| Premissa nova 🟡, descoberta no código | quem constrói, com fonte "desenvolvimento dd/mm" |
+| Premissa para 🟢, 🔴, ⚪ ou 🟡 assumida | Vinícius, com a fonte (reunião, diagnóstico, WhatsApp, decisão) |
+
 **Ao terminar**
 
-- Mudam o estado da funcionalidade e o Avanço da seção 4.
+- Mudam o estado da funcionalidade (no máximo até `em validação`) e o Avanço da seção 4.
 - Concluem o item no backlog (`/backlog concluir`).
 - Registam no Histórico.
 - Premissa descoberta no código entra como 🟡 com fonte "desenvolvimento dd/mm".
+- Correm `node .claude/skills/backlog/scripts/plano.mjs` e corrigem o que ele apontar.
 
 ## 13. Histórico
 
 | Data | O que mudou | Fonte | Quem |
 |---|---|---|---|
 | 14/12/2026 | v1.0: primeira versão, com a plataforma no ar. 10 módulos, 102 funcionalidades (66 no ar), 15 premissas gerais e 50 de módulo, 32 perguntas abertas, 29 decisões. Nota para a retomada: no backlog continuam abertos itens que o git mostra na produção desde 20/11 (comercial e marketing só a ver, só consulta garantido pelo banco, ligar conta à ficha numa só operação, marca "Ligado ao banco" abre o movimento): conferir e fechar | reuniões 16/07 a 03/12, git até 25/11, backlog de 08/12, `docs/` | Vinícius (com Claude Code) |
+| 16/12/2026 | Seção 12: referência obrigatória (funcionalidade ou `base`) no backlog e no commit, quem muda cada estado, premissa 🟡 assumida e o verificador `plano.mjs` | pedido do Vinícius | Vinícius (com Claude Code) |
