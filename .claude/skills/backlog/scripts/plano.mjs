@@ -117,7 +117,12 @@ function checar(P) {
   let commits = []
   if (ult) {
     const [sha, data] = ult.split('\t')
-    commits = sh(`git log ${sha}..HEAD --no-merges --format=%s`, P.raiz).split('\n').filter(Boolean)
+    // só conta commit que pode ter mudado funcionalidade: fica de fora o `base` (técnico, sem
+    // funcionalidade nova) e o que só mexe em .claude/, docs/ ou arquivos .md
+    commits = sh(`git log ${sha}..HEAD --no-merges --format=%x01%s --name-only`, P.raiz).split('\x01').filter(Boolean)
+      .map(b => { const [s, ...fs] = b.split('\n').filter(Boolean); return { s, fs } })
+      .filter(c => !/^base\b/i.test(c.s) && c.fs.some(f => !/^(\.claude\/|docs\/)|\.md$/i.test(f)))
+      .map(c => c.s)
     if (commits.length) {
       const semRef = commits.filter(s => !/\bM\d+(\.F\d+)?\b|\bbase\b/i.test(s))
       add(commits.length >= 5 ? 'alto' : 'medio', `${commits.length} commit(s) desde a última atualização do plano (${data.split('-').reverse().slice(0, 2).join('/')}); ${semRef.length} sem referência M.F. Atualize o estado das funcionalidades que eles mexeram e o Histórico. Últimos: ${commits.slice(0, 4).map(s => `"${s.length > 70 ? s.slice(0, 69) + '…' : s}"`).join('; ')}`)
