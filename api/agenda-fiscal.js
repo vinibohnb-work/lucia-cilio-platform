@@ -14,7 +14,8 @@ import { URL_AT, lerQuadroAT } from '../src/lib/agendaFiscalPT.js'
 // ============================================================================
 
 const URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const SERVICE_KEY = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 const EQUIPA = ['admin', 'comercial', 'marketing']
 
 async function quadro(tipo, ano) {

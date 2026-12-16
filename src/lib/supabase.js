@@ -1,13 +1,14 @@
 import { createClient } from '@supabase/supabase-js'
 
 const url     = import.meta.env.VITE_SUPABASE_URL
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Chave pública nova (sb_publishable_) com reserva na anon legada
+const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!url || !anonKey) {
   // Helpful console message during setup
   console.error(
     '[Supabase] Variáveis em falta. Cria um ficheiro .env.local com:\n' +
-    'VITE_SUPABASE_URL=...\nVITE_SUPABASE_ANON_KEY=...'
+    'VITE_SUPABASE_URL=...\nVITE_SUPABASE_PUBLISHABLE_KEY=...'
   )
 }
 

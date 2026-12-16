@@ -16,7 +16,8 @@ import { edicaoPublicada, hojeLisboa } from './evento.js'
 // ============================================================================
 
 const URL_DB = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const SERVICE_KEY = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 const SITE = 'https://lcoffice.pt'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))

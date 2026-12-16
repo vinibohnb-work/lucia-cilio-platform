@@ -41,9 +41,12 @@ const env = Object.fromEntries(
 )
 
 const URL_DEV = env.SUPABASE_URL || env.VITE_SUPABASE_URL
-const KEY_DEV = env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const KEY_DEV = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY
+// Chave nova (sb_) só no apikey; legada (JWT) no apikey e no Bearer
+const cabecalhos = (k) => k.startsWith('sb_') ? { apikey: k } : { apikey: k, Authorization: `Bearer ${k}` }
 if (!URL_DEV || !KEY_DEV) {
-  console.error('Faltam SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY no .env.local'); process.exit(1)
+  console.error('Faltam SUPABASE_URL / SUPABASE_SECRET_KEY no .env.local'); process.exit(1)
 }
 
 // Trava de segurança: nunca contra a produção.
@@ -78,7 +81,7 @@ if (CONFIRMAR) {
   fs.mkdirSync(destino, { recursive: true })
 
   const r = await fetch(`${URL_DEV}/rest/v1/`, {
-    headers: { apikey: KEY_DEV, Authorization: `Bearer ${KEY_DEV}` },
+    headers: cabecalhos(KEY_DEV),
   })
   const tabelas = Object.keys((await r.json()).definitions || {})
   for (const tab of tabelas) {

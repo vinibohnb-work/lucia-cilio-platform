@@ -17,8 +17,9 @@ const env = Object.fromEntries(
     .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()])
 )
 const URL_ = env.SUPABASE_URL || env.VITE_SUPABASE_URL
-const KEY = env.SUPABASE_SERVICE_ROLE_KEY
-if (!URL_ || !KEY) { console.error('Faltam SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY no .env.local'); process.exit(1) }
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const KEY = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY
+if (!URL_ || !KEY) { console.error('Faltam SUPABASE_URL / SUPABASE_SECRET_KEY no .env.local'); process.exit(1) }
 const admin = createClient(URL_, KEY, { auth: { autoRefreshToken: false, persistSession: false } })
 
 const PASSWORD = 'DemoESG2026!'

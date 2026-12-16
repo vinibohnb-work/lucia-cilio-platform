@@ -3,7 +3,8 @@ import { createClient } from '@supabase/supabase-js'
 // Função serverless (Vercel) para gestão de utilizadores.
 // Usa a SERVICE ROLE KEY (apenas no servidor) e só responde a administradores.
 const URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const SERVICE_KEY = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 const BUCKET_DOCS = 'client-docs'
 
 // O Storage não apaga pastas: só apaga ficheiros, um a um, e o list() não é
@@ -36,7 +37,7 @@ async function apagarDocumentos(admin, userId) {
 
 export default async function handler(req, res) {
   if (!URL || !SERVICE_KEY) {
-    return res.status(500).json({ error: 'Servidor sem SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY configurados.' })
+    return res.status(500).json({ error: 'Servidor sem SUPABASE_URL / SUPABASE_SECRET_KEY configurados.' })
   }
 
   const admin = createClient(URL, SERVICE_KEY, {

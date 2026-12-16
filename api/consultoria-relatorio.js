@@ -8,13 +8,14 @@ import { CAMPOS as CAMPOS_ENQ, opcaoDe } from '../src/data/enquadramento.js'
 // Gera o relatório da consultoria com a IA.
 //
 // Vive no servidor por uma razão só: a ANTHROPIC_API_KEY nunca pode entrar no
-// bundle do frontend. Mesmo princípio da SUPABASE_SERVICE_ROLE_KEY.
+// bundle do frontend. Mesmo princípio da chave secreta do Supabase.
 //
 // Os dados são lidos aqui pelo id — não se confia no que o browser envia.
 // ============================================================================
 
 const URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const SERVICE_KEY = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY
 
 // A geração demora. O limite de tempo desta função vive no vercel.json
@@ -300,7 +301,7 @@ honesta; uma lista inventada nao e.`
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido.' })
-  if (!URL || !SERVICE_KEY) return res.status(500).json({ error: 'Servidor sem SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY.' })
+  if (!URL || !SERVICE_KEY) return res.status(500).json({ error: 'Servidor sem SUPABASE_URL / SUPABASE_SECRET_KEY.' })
   if (!ANTHROPIC_KEY) return res.status(500).json({ error: 'Servidor sem ANTHROPIC_API_KEY configurada.' })
 
   const admin = createClient(URL, SERVICE_KEY, { auth: { autoRefreshToken: false, persistSession: false } })

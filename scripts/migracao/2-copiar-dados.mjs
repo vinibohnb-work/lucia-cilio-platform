@@ -9,8 +9,9 @@
 // entrou. Converge em 2-3 rondas; upsert por id torna o script re-executável.
 //
 // Uso:  node scripts/migracao/2-copiar-dados.mjs
-// Lê do .env.local: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (antigo)
-//                   NOVA_SUPABASE_URL + NOVA_SERVICE_ROLE_KEY (novo)
+// Lê do .env.local: SUPABASE_URL + SUPABASE_SECRET_KEY (antigo)
+//                   NOVA_SUPABASE_URL + NOVA_SUPABASE_SECRET_KEY (novo)
+// (reserva temporária: SUPABASE_SERVICE_ROLE_KEY e NOVA_SERVICE_ROLE_KEY)
 // ============================================================================
 
 import { createClient } from '@supabase/supabase-js'
@@ -21,16 +22,23 @@ const env = Object.fromEntries(
     .filter(l => l.includes('=') && !l.trim().startsWith('#'))
     .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )
-const falta = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'NOVA_SUPABASE_URL', 'NOVA_SERVICE_ROLE_KEY']
-  .filter(k => !env[k])
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const KEY_VELHO = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY
+const KEY_NOVO = env.NOVA_SUPABASE_SECRET_KEY ?? env.NOVA_SERVICE_ROLE_KEY
+// Chave nova (sb_) só no apikey; legada (JWT) no apikey e no Bearer
+const cabecalhos = (k) => k.startsWith('sb_') ? { apikey: k } : { apikey: k, Authorization: `Bearer ${k}` }
+const falta = Object.entries({
+  SUPABASE_URL: env.SUPABASE_URL, SUPABASE_SECRET_KEY: KEY_VELHO,
+  NOVA_SUPABASE_URL: env.NOVA_SUPABASE_URL, NOVA_SUPABASE_SECRET_KEY: KEY_NOVO,
+}).filter(([, v]) => !v).map(([k]) => k)
 if (falta.length) { console.error('Faltam no .env.local:', falta.join(', ')); process.exit(1) }
 
-const velho = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
-const novo = createClient(env.NOVA_SUPABASE_URL, env.NOVA_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+const velho = createClient(env.SUPABASE_URL, KEY_VELHO, { auth: { persistSession: false } })
+const novo = createClient(env.NOVA_SUPABASE_URL, KEY_NOVO, { auth: { persistSession: false } })
 
 // Lista de tabelas via OpenAPI do PostgREST (só o schema public exposto)
 async function listarTabelas(url, key) {
-  const r = await fetch(`${url}/rest/v1/`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
+  const r = await fetch(`${url}/rest/v1/`, { headers: cabecalhos(key) })
   const spec = await r.json()
   return Object.keys(spec.definitions || {}).filter(t => !t.startsWith('rpc_'))
 }
@@ -51,7 +59,7 @@ async function copiarTabela(t) {
   return { t, n: data.length }
 }
 
-const tabelas = await listarTabelas(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY)
+const tabelas = await listarTabelas(env.SUPABASE_URL, KEY_VELHO)
 console.log(`Tabelas no antigo: ${tabelas.length}\n`)
 
 let pendentes = [...tabelas]

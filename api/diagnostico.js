@@ -19,13 +19,15 @@ import { triar } from '../src/lib/triagem.js'
 // ============================================================================
 
 const URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const SERVICE_KEY = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET_KEY
 
 export const LIMITES = { porIpHora: 5, totalHora: 60, tempoMinimoMs: 3000, respostasBytes: 20000 }
 
 const corta = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
 
+// O sal é o fim da chave secreta: trocar a chave zera os contadores por IP.
 export function impressaoIp(ip, segredo = SERVICE_KEY || '') {
   return createHash('sha256').update(`${ip}|${segredo.slice(-16)}`).digest('hex').slice(0, 32)
 }

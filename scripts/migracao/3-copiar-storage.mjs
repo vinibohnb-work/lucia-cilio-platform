@@ -15,8 +15,11 @@ const env = Object.fromEntries(
     .filter(l => l.includes('=') && !l.trim().startsWith('#'))
     .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )
-const velho = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
-const novo = createClient(env.NOVA_SUPABASE_URL, env.NOVA_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const KEY_VELHO = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY
+const KEY_NOVO = env.NOVA_SUPABASE_SECRET_KEY ?? env.NOVA_SERVICE_ROLE_KEY
+const velho = createClient(env.SUPABASE_URL, KEY_VELHO, { auth: { persistSession: false } })
+const novo = createClient(env.NOVA_SUPABASE_URL, KEY_NOVO, { auth: { persistSession: false } })
 const BUCKET = 'client-docs'
 
 // Lista recursiva: o list() do Storage é por "pasta"

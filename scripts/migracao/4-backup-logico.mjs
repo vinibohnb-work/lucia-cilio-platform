@@ -23,10 +23,14 @@ const env = Object.fromEntries(
     .filter(l => l.includes('=') && !l.trim().startsWith('#'))
     .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )
-if (!env.NOVA_SUPABASE_URL || !env.NOVA_SERVICE_ROLE_KEY) {
-  console.error('Faltam NOVA_SUPABASE_URL / NOVA_SERVICE_ROLE_KEY no .env.local'); process.exit(1)
+// Chave secreta nova (sb_secret_) com reserva na service_role legada
+const KEY_NOVO = env.NOVA_SUPABASE_SECRET_KEY ?? env.NOVA_SERVICE_ROLE_KEY
+// Chave nova (sb_) só no apikey; legada (JWT) no apikey e no Bearer
+const cabecalhos = (k) => k.startsWith('sb_') ? { apikey: k } : { apikey: k, Authorization: `Bearer ${k}` }
+if (!env.NOVA_SUPABASE_URL || !KEY_NOVO) {
+  console.error('Faltam NOVA_SUPABASE_URL / NOVA_SUPABASE_SECRET_KEY no .env.local'); process.exit(1)
 }
-const prod = createClient(env.NOVA_SUPABASE_URL, env.NOVA_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+const prod = createClient(env.NOVA_SUPABASE_URL, KEY_NOVO, { auth: { persistSession: false } })
 
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')
 const destino = path.join(process.env.USERPROFILE || process.env.HOME, 'lc-backups', stamp)
@@ -34,7 +38,7 @@ fs.mkdirSync(destino, { recursive: true })
 
 // Tabelas via OpenAPI
 const r = await fetch(`${env.NOVA_SUPABASE_URL}/rest/v1/`, {
-  headers: { apikey: env.NOVA_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.NOVA_SERVICE_ROLE_KEY}` },
+  headers: cabecalhos(KEY_NOVO),
 })
 const tabelas = Object.keys((await r.json()).definitions || {})
 
